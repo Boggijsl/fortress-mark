@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Guardian's Trial – Fortress Mark</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=MedievalSharp&display=swap" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:     #e8dcc8;
+    --parchment-dark:#d4c4a0;
+    --ink:           #2a1f0e;
+    --ink-mid:       #4a3520;
+    --rust:          #7a3f1a;
+    --gold:          #8b6914;
+    --shadow:        rgba(30,15,5,0.55);
+  }
+
+  html, body {
+    min-height: 100%;
+    background: #1a0f05;
+  }
+
+  body {
+    font-family: 'IM Fell English', Georgia, serif;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px 60px;
+    background:
+      radial-gradient(ellipse at 50% 0%, #3a200a 0%, #1a0f05 70%);
+  }
+
+  /* Stone-wall background texture via repeating-linear-gradient */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 38px,
+        rgba(0,0,0,0.08) 38px,
+        rgba(0,0,0,0.08) 40px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 58px,
+        rgba(0,0,0,0.06) 58px,
+        rgba(0,0,0,0.06) 60px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .scroll {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    width: 100%;
+    background:
+      radial-gradient(ellipse at 60% 30%, #f0e6cc 0%, #dfd0a8 50%, #c9b882 100%);
+    border-radius: 4px;
+    padding: 64px 56px 72px;
+    box-shadow:
+      0 0 0 1px rgba(90,60,10,0.4),
+      0 0 0 4px rgba(80,50,8,0.15),
+      0 8px 60px rgba(0,0,0,0.7),
+      inset 0 0 80px rgba(120,80,20,0.18);
+    animation: unfurl 1.2s ease-out both;
+  }
+
+  /* Torn-edge top & bottom */
+  .scroll::before,
+  .scroll::after {
+    content: '';
+    display: block;
+    height: 18px;
+    margin: 0 -56px;
+    background-image:
+      radial-gradient(circle at 10px 0, transparent 10px, var(--parchment-dark) 10px),
+      radial-gradient(circle at 30px 0, transparent 10px, var(--parchment-dark) 10px);
+    background-size: 40px 18px;
+    background-repeat: repeat-x;
+    opacity: 0.6;
+  }
+  .scroll::before { margin-top: -64px; margin-bottom: 48px; background-position: 0 bottom; }
+  .scroll::after  { margin-top:  48px; margin-bottom: -72px; background-position: 20px top; }
+
+  @keyframes unfurl {
+    from { opacity: 0; transform: scaleY(0.85) translateY(-30px); }
+    to   { opacity: 1; transform: scaleY(1)    translateY(0); }
+  }
+
+  /* ─── Decorative top rule ─── */
+  .top-ornament {
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    margin-bottom: 6px;
+    opacity: 0.75;
+  }
+
+  /* ─── Title ─── */
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: clamp(1.7rem, 5vw, 2.6rem);
+    text-align: center;
+    color: var(--rust);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-shadow: 1px 2px 6px rgba(80,30,0,0.25);
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    text-align: center;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0.8;
+  }
+
+  /* ─── Divider ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0;
+  }
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider span {
+    color: var(--gold);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    opacity: 0.8;
+  }
+
+  /* ─── Body text ─── */
+  p {
+    font-size: clamp(1rem, 2.5vw, 1.13rem);
+    line-height: 1.9;
+    color: var(--ink-mid);
+    margin-bottom: 1.4em;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  p:last-of-type { margin-bottom: 0; }
+
+  /* Drop cap on first paragraph */
+  p.dropcap::first-letter {
+    font-family: 'Cinzel', serif;
+    font-size: 3.8em;
+    font-weight: 700;
+    float: left;
+    line-height: 0.75;
+    margin: 0.05em 0.1em 0 0;
+    color: var(--rust);
+    text-shadow: 2px 3px 0 rgba(120,60,0,0.18);
+  }
+
+  /* ─── Closing seal ─── */
+  .seal {
+    margin-top: 36px;
+    text-align: center;
+    font-size: 2rem;
+    color: var(--rust);
+    opacity: 0.55;
+    letter-spacing: 0.2em;
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 480px) {
+    .scroll { padding: 44px 28px 52px; }
+    .scroll::before { margin: -44px -28px 36px; }
+    .scroll::after  { margin: 36px -28px -52px; }
+  }
+</style>
+</head>
+<body>
+
+<article class="scroll" lang="en">
+  <div class="top-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+  <h1>Fortress Mark</h1>
+  <p class="subtitle">A Station on the Path of Bierakulix</p>
+
+  <div class="divider"><span>⚔</span></div>
+
+  <p class="dropcap">
+    You arrive at the entrance of Fortress Mark, a place shaped by centuries of history.
+  </p>
+
+  <p>
+    Long before music and festivals filled these walls, this site served one single purpose:
+    <em>protection.</em> From medieval fortifications to one of Prussia's strongest strongholds,
+    this fortress guarded Magdeburg against enemies, revolutions, and time itself.
+  </p>
+
+  <p>
+    But today, something else is hidden here.
+  </p>
+
+  <div class="divider"><span>✦</span></div>
+
+  <p>
+    During his escape, Bierakulix passed this fortress. He knew that no one could travel between
+    times without permission – permission that is guarded by an ancient figure known only as
+    the <em>Guardian of the Portal.</em> The Guardian does not trust easily. Knowledge, not
+    strength, is the key to pass.
+  </p>
+
+  <p>
+    Before the closed gates of the fortress, the Guardian confronts you. Here, outside the
+    entrance, he has prepared a strange ritual to test your worth.
+  </p>
+
+  <div class="divider"><span>⚔</span></div>
+
+  <div class="seal">✠ &nbsp; ✠ &nbsp; ✠</div>
+</article>
+
+</body>
+</html>
